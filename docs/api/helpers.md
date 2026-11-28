@@ -1,6 +1,6 @@
 # Helpers
 
-Source: [`lib/helpers.d.ts`](../../lib/helpers.d.ts)
+Source: [`src/helpers.ts`](../../src/helpers.ts)
 
 ## `IfNoDeepValue<T>`
 
@@ -55,8 +55,8 @@ type Values = ValuesOf<Row>; // number | string | boolean | undefined
 ## Runtime cast helpers
 
 Twelve tiny runtime functions, declared in
-[`lib/index.d.ts`](../../lib/index.d.ts) and implemented as a no-op identity
-function at runtime (`lib/index.js`). They exist purely so you can _cast_ a
+[`src/index.ts`](../../src/index.ts), each an identity function that returns
+its argument unchanged at runtime. They exist purely so you can _cast_ a
 value's static type without an `as` expression or reaching for a type
 import at the call site:
 

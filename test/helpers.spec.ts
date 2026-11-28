@@ -1,4 +1,4 @@
-import type { IfNoDeepValue, ValuesOf } from '../lib/index.js';
+import type { IfNoDeepValue, ValuesOf } from '../src/index.js';
 import { assert, exact } from './_support/asserts.js';
 
 describe('Keys', () => {

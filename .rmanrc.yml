@@ -1,1 +1,12 @@
-plugins: ['rman-node']
+extends: '@panates/rman-preset'
+
+# Install, sync the lockfile and publish with pnpm.
+packageManager:
+  node: pnpm
+
+'[*]':
+  run:
+    build:
+      vars:
+        # The API docs and the logo the README shows ship with the package
+        copyFiles: ['README.md', 'LICENSE', { from: 'docs', to: 'docs' }]

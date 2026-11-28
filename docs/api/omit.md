@@ -1,6 +1,6 @@
 # Omit
 
-Source: [`lib/omit.d.ts`](../../lib/omit.d.ts)
+Source: [`src/omit.ts`](../../src/omit.ts)
 
 Removing properties by key, by kind (function vs. data), or by value type.
 See [Pick](pick.md) for the inverse operations, and [the `Deep*`/`Deeper*`

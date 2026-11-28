@@ -1,6 +1,6 @@
 # Mutable
 
-Source: [`lib/mutable.d.ts`](../../lib/mutable.d.ts)
+Source: [`src/mutable.ts`](../../src/mutable.ts)
 
 Strips `readonly` modifiers. See [the `Deep*`/`Deeper*` convention](../api.md#the-deep--deeper-convention)
 for what "deeply" means here, and the runtime [`asMutable` cast

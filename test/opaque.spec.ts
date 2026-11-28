@@ -1,4 +1,4 @@
-import type { IfEquals, Opaque } from '../lib/index.js';
+import type { IfEquals, Opaque } from '../src/index.js';
 import { assert, exact } from './_support/asserts.js';
 
 describe('Opaque', () => {

@@ -1,6 +1,6 @@
-import { Primitive, Type } from './types.js';
+import type { Primitive, Type } from './types.js';
 
-type NonObj = Primitive | Function;
+export type NonObj = Primitive | Function;
 
 /**
  * Returns Y if typeof T is "any", N otherwise
@@ -140,7 +140,7 @@ export type IfEquals<T1, T2, Y = true, N = false> =
     ? Y
     : N;
 
-type EqualsWrapped<T> = T extends infer R & {}
+export type EqualsWrapped<T> = T extends infer R & {}
   ? { [P in keyof R]: R[P] }
   : never;
 
@@ -186,7 +186,7 @@ export type IfCompatible<T1, T2, Y = true, N = false> =
                                     : N
                                   : N;
 
-type IfCompatibleFunction<T1, T2, Y = true, N = false> =
+export type IfCompatibleFunction<T1, T2, Y = true, N = false> =
   IfFunction<T1> extends false
     ? N
     : IfFunction<T2> extends false

@@ -1,6 +1,6 @@
 # UnNullish
 
-Source: [`lib/non-nullable.d.ts`](../../lib/non-nullable.d.ts)
+Source: [`src/non-nullable.ts`](../../src/non-nullable.ts)
 
 Removes `null` and `undefined` from every property's value type (via
 `NonNullable`), and drops the key entirely if nothing is left afterwards.

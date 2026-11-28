@@ -1,5 +1,5 @@
-import { IfNoDeepValue } from './helpers.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * OmitNever<T> is a type that omits all properties with a value of type "never".
@@ -64,7 +64,10 @@ export type DeeperOmitNever<T> = {
           DeeperOmitNever<Exclude<T[K], undefined>>;
 };
 
-type DeeperOmitNeverTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperOmitNeverTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head

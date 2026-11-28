@@ -1,6 +1,6 @@
 # Readonly
 
-Source: [`lib/readonly.d.ts`](../../lib/readonly.d.ts)
+Source: [`src/readonly.ts`](../../src/readonly.ts)
 
 Adds `readonly` modifiers — the mirror image of [Mutable](mutable.md). See
 [the `Deep*`/`Deeper*` convention](../api.md#the-deep--deeper-convention) and

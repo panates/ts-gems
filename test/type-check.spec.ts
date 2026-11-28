@@ -19,7 +19,7 @@ import type {
   IfTupleOrAny,
   IfUndefined,
   IfUnknown,
-} from '../lib/index.js';
+} from '../src/index.js';
 import { assert } from './_support/asserts.js';
 
 interface NotEmptyObj {

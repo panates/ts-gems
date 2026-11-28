@@ -1,5 +1,5 @@
-import { IfNoDeepValue } from './helpers.js';
-import {
+import type { IfNoDeepValue } from './helpers.js';
+import type {
   DeeperOmitReadonly,
   DeeperPickReadonly,
   DeepOmitReadonly,
@@ -7,7 +7,7 @@ import {
   OmitReadonly,
   PickReadonly,
 } from './readonly.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * Make all properties in T mutable
@@ -54,7 +54,10 @@ export type DeeperMutable<T> = {
           DeeperMutable<Exclude<T[K], undefined>>;
 };
 
-type DeeperMutableTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperMutableTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head

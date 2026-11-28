@@ -1,4 +1,4 @@
-import type { Combine } from '../lib/index.js';
+import type { Combine } from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('Combine', () => {

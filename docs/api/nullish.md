@@ -1,6 +1,6 @@
 # Nullish
 
-Source: [`lib/nullish.d.ts`](../../lib/nullish.d.ts)
+Source: [`src/nullish.ts`](../../src/nullish.ts)
 
 Makes properties optional **and** nullable (`T[K] | null`) — useful for
 "patch"-style inputs where a client can send `null` to explicitly clear a

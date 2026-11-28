@@ -1,6 +1,6 @@
 # Type Guards
 
-Source: [`lib/type-check.d.ts`](../../lib/type-check.d.ts)
+Source: [`src/type-check.ts`](../../src/type-check.ts)
 
 Every type below follows the same shape:
 

@@ -3,7 +3,7 @@ import type {
   DeepNullish,
   NullishObject,
   Type,
-} from '../lib/index.js';
+} from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('DeepNullish', () => {

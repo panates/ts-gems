@@ -1,7 +1,7 @@
-import { IfNoDeepValue } from './helpers.js';
-import { DeeperNullish } from './nullish.js';
-import { DeeperPartial } from './partial.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { DeeperNullish } from './nullish.js';
+import type { DeeperPartial } from './partial.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * Narrows T to a Data Transfer Object shape: a plain, serializable snapshot
@@ -38,12 +38,12 @@ export type DTO<T, X = never> = {
       : DTOValue<T[K], X>;
 };
 
-type DTOValue<V, X> =
+export type DTOValue<V, X> =
   IfNoDeepValue<NonNullable<V>> extends true
     ? NonNullable<V | X>
     : DTO<NonNullable<V | X>>;
 
-type DTOTuple<T, X> = T extends readonly [infer Head, ...infer Rest]
+export type DTOTuple<T, X> = T extends readonly [infer Head, ...infer Rest]
   ? IfNever<Exclude<NonNullable<Head>, Function | symbol>> extends true
     ? DTOTuple<Rest, X>
     : [DTOValue<Head, X>, ...DTOTuple<Rest, X>]

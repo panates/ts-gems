@@ -1,6 +1,6 @@
 # OmitNever
 
-Source: [`lib/omit-never.d.ts`](../../lib/omit-never.d.ts)
+Source: [`src/omit-never.ts`](../../src/omit-never.ts)
 
 Removes properties whose value type is `never` — handy after a chain of
 conditional-type transforms leaves some properties resolved to `never`

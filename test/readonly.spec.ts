@@ -10,7 +10,7 @@ import type {
   ReadonlyKeys,
   ReadonlySome,
   Type,
-} from '../lib/index.js';
+} from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('Readonly', () => {

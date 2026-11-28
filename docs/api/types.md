@@ -1,6 +1,6 @@
 # Base Types
 
-Source: [`lib/types.d.ts`](../../lib/types.d.ts)
+Source: [`src/types.ts`](../../src/types.ts)
 
 Foundational type aliases used throughout the rest of the library, and handy
 on their own.
