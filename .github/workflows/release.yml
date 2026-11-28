@@ -37,6 +37,8 @@ jobs:
           )
         )
       )
+    permissions:
+      contents: read
     uses: ./.github/workflows/test.yml
     secrets:
       PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
@@ -44,6 +46,10 @@ jobs:
   release_after_test:
     # Wait for "test" job
     needs: test
+    # The version bump, the tag and the GitHub Release write to the repository
+    permissions:
+      contents: write
+      packages: read
     uses: panates/github-actions/.github/workflows/node-release.yaml@v1
     with:
       github-registries: 'panates-prv,syncbridge_'
@@ -68,6 +74,10 @@ jobs:
           )
         )
       )
+    # The version bump, the tag and the GitHub Release write to the repository
+    permissions:
+      contents: write
+      packages: read
     uses: panates/github-actions/.github/workflows/node-release.yaml@v1
     with:
       github-registries: 'panates-prv,syncbridge_'
