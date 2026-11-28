@@ -6,7 +6,7 @@
  * [`BasicPrimitive`](https://www.typescriptlang.org/docs/handbook/release-notes/overview.html#smarter-type-alias-preservation)
  * types in TypeScript
  */
-type BasicPrimitive = number | string | boolean;
+export type BasicPrimitive = number | string | boolean;
 
 /**
  * Primitive
@@ -19,7 +19,8 @@ export type Primitive = BasicPrimitive | null | bigint | symbol | undefined;
  * JsonTypes
  * @desc Type representing JSON types in TypeScript
  */
-type JsonType = BasicPrimitive | null | object | (BasicPrimitive | object)[];
+export type JsonType =
+  BasicPrimitive | null | object | (BasicPrimitive | object)[];
 
 /**
  * Builtin

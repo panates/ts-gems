@@ -1,6 +1,6 @@
 # Opaque
 
-Source: [`lib/opaque.d.ts`](../../lib/opaque.d.ts)
+Source: [`src/opaque.ts`](../../src/opaque.ts)
 
 ## `Opaque<T, N extends string>`
 

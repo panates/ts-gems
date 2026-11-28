@@ -1,3 +1,10 @@
 {
-  "extends": "../tsconfig.json"
+  "extends": "../tsconfig-base.json",
+  "include": ["**/*.ts"],
+  "compilerOptions": {
+    "types": ["node", "mocha"],
+    "paths": {
+      "ts-gems": ["../src/index.js"]
+    }
+  }
 }

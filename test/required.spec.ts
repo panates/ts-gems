@@ -9,7 +9,7 @@ import type {
   PickRequired,
   RequiredSome,
   Type,
-} from '../lib/index.js';
+} from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('DeepRequired', () => {

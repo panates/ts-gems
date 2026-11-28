@@ -1,6 +1,6 @@
 # Logical
 
-Source: [`lib/logical.d.ts`](../../lib/logical.d.ts)
+Source: [`src/logical.ts`](../../src/logical.ts)
 
 Compile-time boolean logic over up to six type-level "truthy" values, useful
 when composing several [type guards](type-check.md) into one condition. A

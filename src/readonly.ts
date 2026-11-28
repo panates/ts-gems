@@ -1,6 +1,6 @@
-import { IfNoDeepValue } from './helpers.js';
-import { Or } from './logical.js';
-import { IfEquals, IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { Or } from './logical.js';
+import type { IfEquals, IfNever, IfTuple } from './type-check.js';
 
 /**
  * Marks given keys as readonly
@@ -39,7 +39,10 @@ export type DeeperReadonly<T> = {
           DeeperReadonly<Exclude<T[K], undefined>>;
 };
 
-type DeeperReadonlyTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperReadonlyTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head
@@ -154,7 +157,10 @@ export type DeeperPickReadonly<T> = {
           DeeperPickReadonly<Exclude<T[K], undefined>>;
 };
 
-type DeeperPickReadonlyTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperPickReadonlyTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head
@@ -194,7 +200,10 @@ export type DeeperOmitReadonly<T> = {
           DeeperOmitReadonly<Exclude<T[K], undefined>>;
 };
 
-type DeeperOmitReadonlyTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperOmitReadonlyTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head

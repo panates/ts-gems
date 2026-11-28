@@ -1,6 +1,6 @@
 # Combine
 
-Source: [`lib/combine.d.ts`](../../lib/combine.d.ts)
+Source: [`src/combine.ts`](../../src/combine.ts)
 
 ## `Combine<T1, T2, T3 = {}, T4 = {}>`
 

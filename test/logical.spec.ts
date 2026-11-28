@@ -1,4 +1,4 @@
-import type { And, Or } from '../lib/index.js';
+import type { And, Or } from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('Logical', () => {

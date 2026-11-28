@@ -3,8 +3,8 @@ docs-baseline
 git-commit: 27bbe999f45fa24fe4e1d7d32d5639defa285bdc
 package-version: 4.0.1
 date: 2026-09-09
-verified-against: lib/
-diff-command: git diff 27bbe999f45fa24fe4e1d7d32d5639defa285bdc..HEAD -- lib/
+verified-against: lib/ (since moved to src/, the .d.ts files renamed to .ts)
+diff-command: git diff 27bbe999f45fa24fe4e1d7d32d5639defa285bdc..HEAD -- lib/ src/
 -->
 
 <p align="center">

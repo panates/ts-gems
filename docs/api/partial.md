@@ -1,6 +1,6 @@
 # Partial
 
-Source: [`lib/partial.d.ts`](../../lib/partial.d.ts)
+Source: [`src/partial.ts`](../../src/partial.ts)
 
 Makes properties optional. See [the `Deep*`/`Deeper*`
 convention](../api.md#the-deep--deeper-convention) and the runtime

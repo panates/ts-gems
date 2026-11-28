@@ -4,7 +4,7 @@ import type {
   OmitFunctions,
   OmitTypes,
   StrictOmit,
-} from '../lib/index.js';
+} from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('Omit', () => {

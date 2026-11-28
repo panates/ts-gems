@@ -1,6 +1,6 @@
 # Pick
 
-Source: [`lib/pick.d.ts`](../../lib/pick.d.ts)
+Source: [`src/pick.ts`](../../src/pick.ts)
 
 Selecting properties by key, by kind (function vs. data), or by value type.
 See [Omit](omit.md) for the inverse operations.

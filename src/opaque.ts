@@ -2,7 +2,7 @@
  * Opaque
  * @desc Create unique type that can't be assigned to base type by accident.
  */
-declare namespace Symbols {
+export declare namespace Symbols {
   export const base: unique symbol;
   export const brand: unique symbol;
 }
