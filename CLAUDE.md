@@ -5,7 +5,9 @@ extends `@panates/rman-preset`) and installed with pnpm.
 
 - Sources are `src/*.ts`. Most modules hold only types; `src/index.ts` also holds the runtime cast
   helpers (`asPartial` and the like). `rman build` compiles them with `tsconfig-build.json` into
-  `build/`, copies `README.md`, `LICENSE` and `docs/` there, and `rman publish` publishes `build/`.
+  `build/`, copies `README.md` and `LICENSE` there, and `rman publish` publishes `build/`. The
+  `.js` files tsc writes for type-only sources are deleted after the build (`.rmanrc.yml`), so the
+  package holds the `.d.ts` files and `index.js` only.
   The source `package.json` stays `"private": true`; rman drops it from the published manifest.
 - Helper types such as `DeeperPartialTuple` and `JsonType` are exported on purpose. Until 4.0.4 the
   sources were hand-written `.d.ts` files, where every top-level declaration is exported, so

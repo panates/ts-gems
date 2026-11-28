@@ -7,6 +7,9 @@ packageManager:
 '[*]':
   run:
     build:
-      vars:
-        # The API docs and the logo the README shows ship with the package
-        copyFiles: ['README.md', 'LICENSE', { from: 'docs', to: 'docs' }]
+      # The package ships types, plus the cast helpers in index.js. tsc still writes a .js for each
+      # type-only source, holding nothing but "export {};" (and a /// reference line); index.d.ts
+      # re-exports those modules with "export type", which needs only their .d.ts, so they go.
+      # A .js with any other line is kept. The braces are spelled [{][}] because find replaces {}.
+      after: >-
+        ${{ [...value, { topo: false, command: "find build -name '*.js' ! -exec grep -qvxE 'export [{][}];|///.*|[[:space:]]*' {} ';' -delete" }] }}
