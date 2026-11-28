@@ -1,6 +1,6 @@
 # Required
 
-Source: [`lib/required.d.ts`](../../lib/required.d.ts)
+Source: [`src/required.ts`](../../src/required.ts)
 
 Makes properties required (and strips `undefined` from their type). See
 [the `Deep*`/`Deeper*` convention](../api.md#the-deep--deeper-convention) and

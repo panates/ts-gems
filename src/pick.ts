@@ -1,6 +1,6 @@
-import { Or } from './logical.js';
-import { OmitFunctions } from './omit.js';
-import {
+import type { Or } from './logical.js';
+import type { OmitFunctions } from './omit.js';
+import type {
   IfAny,
   IfEmptyObject,
   IfFunction,

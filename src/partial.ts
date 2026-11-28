@@ -1,5 +1,5 @@
-import { IfNoDeepValue } from './helpers.js';
-import {
+import type { IfNoDeepValue } from './helpers.js';
+import type {
   DeeperOmitRequired,
   DeeperPickRequired,
   DeepOmitRequired,
@@ -7,7 +7,7 @@ import {
   OmitRequired,
   PickRequired,
 } from './required.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * Marks given keys as optional
@@ -55,7 +55,10 @@ export type DeeperPartial<T> = {
           DeeperPartial<Exclude<T[K], undefined>>;
 };
 
-type DeeperPartialTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperPartialTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head

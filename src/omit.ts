@@ -1,6 +1,6 @@
-import { IfNoDeepValue } from './helpers.js';
-import { Or } from './logical.js';
-import { IfFunction, IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { Or } from './logical.js';
+import type { IfFunction, IfNever, IfTuple } from './type-check.js';
 
 /**
  * Construct a type with the properties of T except for those in type K,
@@ -74,7 +74,10 @@ export type DeeperOmitTypes<T, X> = {
           DeeperOmitTypes<Exclude<T[K], undefined>, X>;
 };
 
-type DeeperOmitTypesTuple<T, X> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperOmitTypesTuple<T, X> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Exclude<Head, X>

@@ -1,5 +1,5 @@
-import { IfNoDeepValue } from './helpers.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * Make all properties in T nullish
@@ -43,7 +43,10 @@ export type DeeperNullish<T> = {
           DeeperNullish<NonNullable<T[K]>> | null;
 };
 
-type DeeperNullishTuple<T> = T extends readonly [infer Head, ...infer Rest]
+export type DeeperNullishTuple<T> = T extends readonly [
+  infer Head,
+  ...infer Rest,
+]
   ? [
       IfNoDeepValue<NonNullable<Head>> extends true
         ? Head

@@ -1,6 +1,6 @@
 # DTO
 
-Source: [`lib/dto.d.ts`](../../lib/dto.d.ts)
+Source: [`src/dto.ts`](../../src/dto.ts)
 
 Turns any type into a plain Data Transfer Object shape: strips function
 properties and symbol-keyed properties, and always deep-processes nested

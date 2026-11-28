@@ -1,3 +1,27 @@
+## Package
+
+`ts-gems` is a library published to npm. It is a single package managed by rman 2 (`.rmanrc.yml`
+extends `@panates/rman-preset`) and installed with pnpm.
+
+- Sources are `src/*.ts`. Most modules hold only types; `src/index.ts` also holds the runtime cast
+  helpers (`asPartial` and the like). `rman build` compiles them with `tsconfig-build.json` into
+  `build/`, copies `README.md` and `LICENSE` there, and `rman publish` publishes `build/`. The
+  `.js` files tsc writes for type-only sources are deleted after the build (`.rmanrc.yml`), so the
+  package holds the `.d.ts` files and `index.js` only.
+  The source `package.json` stays `"private": true`; rman drops it from the published manifest.
+- Helper types such as `DeeperPartialTuple` and `JsonType` are exported on purpose. Until 4.0.4 the
+  sources were hand-written `.d.ts` files, where every top-level declaration is exported, so
+  removing the `export` would break anyone who imports them.
+- The specs assert types. Mocha runs them through swc, which does not type-check, so the real test
+  is `pnpm run typecheck`, which CI also runs. `test/tsconfig-nostrict.json` (strictNullChecks off)
+  fails on `test/readonly.spec.ts:342`; this was already the case before the move, and it is not
+  part of `typecheck`.
+- Versions are not bumped by hand: the release on `main` bumps them from the Conventional Commits.
+
+## Handoff notes
+
+A handoff note between sessions goes to `.claude/local/handoff.md` (git-ignored); a new session reads it first.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

@@ -1,0 +1,23 @@
+name: Feature request
+description: A new utility type, or a change to an existing one
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to type
+      description: The value or API you want to describe, and why the existing types do not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed type
+      description: Its name, its parameters, and a few inputs with the result you expect for each.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried

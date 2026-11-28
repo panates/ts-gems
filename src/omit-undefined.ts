@@ -1,5 +1,5 @@
-import { IfNoDeepValue } from './helpers.js';
-import { IfNever, IfTuple } from './type-check.js';
+import type { IfNoDeepValue } from './helpers.js';
+import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * OmitUndefined<T> is a type that omits all properties with a value of type "undefined".
@@ -45,7 +45,7 @@ export type DeeperOmitUndefined<T> = {
           DeeperOmitUndefined<Exclude<T[K], undefined>>;
 };
 
-type DeeperOmitUndefinedTuple<T> = T extends readonly [
+export type DeeperOmitUndefinedTuple<T> = T extends readonly [
   infer Head,
   ...infer Rest,
 ]

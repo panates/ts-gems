@@ -1,6 +1,6 @@
 # OmitUndefined
 
-Source: [`lib/omit-undefined.d.ts`](../../lib/omit-undefined.d.ts)
+Source: [`src/omit-undefined.ts`](../../src/omit-undefined.ts)
 
 Removes properties whose value type is exactly `undefined` (properties
 typed `T | undefined`, i.e. optional-looking-but-not-`?`, are narrowed

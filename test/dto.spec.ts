@@ -1,4 +1,4 @@
-import type { DTO } from '../lib/index.js';
+import type { DTO } from '../src/index.js';
 import { exact } from './_support/asserts.js';
 
 describe('DTO', () => {

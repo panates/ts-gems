@@ -1,12 +1,5 @@
 {
-  "extends": "@panates/tsconfig/node.json",
-  "compilerOptions": {
-    "types": ["node", "mocha"],
-    "esModuleInterop": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "skipLibCheck": false
-  },
-  "include": ["src", "test"],
-  "exclude": ["node_modules"]
+  "extends": "./tsconfig-base.json",
+  "include": ["src"],
+  "exclude": ["node_modules", "build"]
 }
