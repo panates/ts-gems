@@ -3,8 +3,6 @@
 /node_modules
 *.cache.json
 *.tsbuildinfo
-graphify-out
-.claude
 
 # environment variables
 .env
@@ -40,3 +38,10 @@ lerna-debug.log*
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Claude Code: .claude/settings.json is shared and committed, these are local
+# (.claude/local/ holds the handoff note between sessions)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/local/
+graphify-out
