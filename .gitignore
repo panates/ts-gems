@@ -1,11 +1,14 @@
 # compiled output
 /build
+build/
 /node_modules
 *.cache.json
 *.tsbuildinfo
 
 # environment variables
 .env
+.env.*
+!.env.example
 env-dev.ts
 
 # Logs
