@@ -1,0 +1,45 @@
+name: Bug report
+description: A type that resolves to something other than what you expected
+labels: ['bug']
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest snippet that shows the problem. A TypeScript Playground link is welcome.
+      render: ts
+      placeholder: |
+        import type { DeepPartial } from 'ts-gems';
+        type T = DeepPartial<{ a: { b: string } }>;
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected type
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual type or compiler error
+    validations:
+      required: true
+  - type: input
+    id: ts-gems-version
+    attributes:
+      label: ts-gems version
+    validations:
+      required: true
+  - type: input
+    id: typescript-version
+    attributes:
+      label: TypeScript version
+    validations:
+      required: true
+  - type: textarea
+    id: tsconfig
+    attributes:
+      label: Relevant compiler options
+      description: For example strict, strictNullChecks, exactOptionalPropertyTypes.
+      render: json
