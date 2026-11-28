@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
 
-  # A push to main releases: rman bumps the version from the Conventional Commits since the last tag
+  # A push to main releases
   push:
     branches:
       - main
@@ -19,65 +19,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tells whether the commit came through a pull request, and from which branch
+  source:
+    uses: panates/github-actions/.github/workflows/pr-source.yaml@v3
+    permissions:
+      contents: read
+      pull-requests: read
+
+  # A commit merged from dev was tested on dev and is not tested again
   test:
+    needs: source
     if: >
       !contains(github.event.head_commit.message, 'no-release') &&
       (
         (github.event_name == 'workflow_dispatch' && github.event.inputs.skip-tests != 'true') ||
         (
           github.event_name == 'push' &&
-          !(
-            contains(github.event.head_commit.message, 'no-test') ||
-            ( 
-              startsWith(github.event.head_commit.message, 'Merge pull request') &&
-              contains(github.event.head_commit.message, '/dev')
-            )
-          )
+          !contains(github.event.head_commit.message, 'no-test') &&
+          needs.source.outputs.head-ref != 'dev'
         )
       )
     permissions:
       contents: read
     uses: ./.github/workflows/test.yml
-    secrets:
-      PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
 
-  release_after_test:
-    # Wait for "test" job
-    needs: test
-    # rman version --push writes the bump and the tag; npm Trusted Publishing (OIDC) needs id-token, no NPM_TOKEN
+  # Sends the released code's coverage to Coveralls under main: the report of dev's test run of the
+  # merged commit, or of this run's own test job. It only warns when it finds no report.
+  coverage:
+    needs: [source, test]
+    if: >
+      always() && !cancelled() &&
+      needs.source.result == 'success' &&
+      (needs.test.result == 'success' ||
+       (needs.test.result == 'skipped' && needs.source.outputs.head-ref == 'dev'))
+    uses: panates/github-actions/.github/workflows/coverage-publish.yaml@v3
     permissions:
-      contents: write
-      id-token: write
-    uses: panates/github-actions/.github/workflows/node-release.yaml@v2
+      actions: read
+      contents: read
+      pull-requests: read
     with:
-      github-registries: 'panates-prv,syncbridge_'
-      build_script: 'npm run compile'
-    secrets:
-      PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+      pr-number: ${{ needs.source.outputs.head-ref == 'dev' && needs.source.outputs.pr-number || '' }}
 
   release:
+    needs: [source, test]
+    # always(): a skipped test job (merged from dev, or no-test) still releases
     if: >
-      !contains(github.event.head_commit.message, 'no-release') &&
-      !(
-        (github.event_name == 'workflow_dispatch' && github.event.inputs.skip-tests != 'true') ||
-        (
-          github.event_name == 'push' &&
-          !(
-            contains(github.event.head_commit.message, 'no-test') ||
-            ( 
-              startsWith(github.event.head_commit.message, 'Merge pull request') &&
-              contains(github.event.head_commit.message, '/dev')
-            )
-          )
-        )
-      )
-    # rman version --push writes the bump and the tag; npm Trusted Publishing (OIDC) needs id-token, no NPM_TOKEN
+      always() && !cancelled() &&
+      needs.source.result == 'success' &&
+      (needs.test.result == 'success' || needs.test.result == 'skipped') &&
+      !contains(github.event.head_commit.message, 'no-release')
+    uses: panates/github-actions/.github/workflows/node-release.yaml@v3
+    # The version bump, the tag, the GitHub Release and the merge back into dev write to the repository
     permissions:
       contents: write
+      # node-release.yaml asks for it in every repository; npm Trusted Publishing (OIDC) uses it, no NPM_TOKEN
       id-token: write
-    uses: panates/github-actions/.github/workflows/node-release.yaml@v2
-    with:
-      github-registries: 'panates-prv,syncbridge_'
-      build_script: 'npm run compile'
-    secrets:
-      PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}

@@ -1,20 +1,19 @@
 name: Test
 on:
+  # release.yml runs the tests before a release
   workflow_call:
-    secrets:
-      PERSONAL_ACCESS_TOKEN:
 
   # Can be run manually
   workflow_dispatch:
 
-  # on git push
+  # Every push but to main, which gets its tests from release.yml
   push:
-    branches:
-      - dev
-    paths:
-      - '**/lib/**/*.{ts,js,mjs,cjs}'
-      - '**/package.json'
-      - '**/tsconfig*.json'
+    branches-ignore:
+      - main
+
+# This workflow only reads the repository
+permissions:
+  contents: read
 
 # Only one run per branch at a time
 concurrency:
@@ -22,39 +21,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ***********************************
-  # Job: Test
-  # ***********************************
   test:
-    name: 'Tests'
+    # A push whose commit message says no-test skips the tests
     if: >
-      github.event_name == 'workflow_dispatch' ||
-      (
-        github.event_name == 'push' &&
-        !(
-          contains(github.event.head_commit.message, 'no-test') ||
-          ( 
-            startsWith(github.event.head_commit.message, 'Merge pull request') &&
-            contains(github.event.head_commit.message, '/dev')
-          )
-        )
-      )
-    permissions:
-      contents: read
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, 'no-test')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
+      # Checks the repository out, installs what the lockfile pins and puts rman on the PATH
       - name: Setup Environment
-        uses: panates/gh-setup-node@v1
+        uses: panates/gh-setup-node@v2
         with:
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-          node-version: '22'
-          github-registries: 'panates-prv,syncbridge_'
+          node-version: '24'
+          rman-version: '2'
+          install: 'ci'
 
-      - name: Apply tests
-        run: |
-          npm run lint
-          npm run test
-        env:
-          NODE_OPTIONS: "--max_old_space_size=4096 --no-experimental-strip-types"
+      - name: Run linter test
+        run: rman lint
+
+      - name: Run circular dependency test
+        run: rman check
+
+      # The specs assert types; mocha runs them through swc, which does not type-check
+      - name: Run type tests
+        run: pnpm run typecheck
+
+      - name: Run unit tests
+        run: pnpm run citest
+
+      # release.yml sends this report to Coveralls under the release commit on main
+      - name: Keep the coverage report for the release
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/lcov.info
