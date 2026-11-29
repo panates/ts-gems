@@ -1,4 +1,4 @@
-import type { IfNoDeepValue } from './helpers.js';
+import type { ExcludeUndefined, IfNoDeepValue } from './helpers.js';
 import type { Or } from './logical.js';
 import type { IfFunction, IfNever, IfTuple } from './type-check.js';
 
@@ -17,7 +17,7 @@ export type OmitFunctions<T> = {
   [
     K in keyof T as Or<
       // Omit never keys
-      IfNever<Exclude<T[K], undefined>>,
+      IfNever<ExcludeUndefined<T[K]>>,
       // Omit functions
       IfFunction<NonNullable<T[K]>>
     > extends true
@@ -42,10 +42,10 @@ export type OmitTypes<T, X> = {
 export type DeepOmitTypes<T, X> = {
   [
     K in keyof T as IfNever<Exclude<T[K], undefined | X>, never, K>
-  ]: IfNoDeepValue<Exclude<T[K], undefined>> extends true // Do not deep process No-Deep values
+  ]: IfNoDeepValue<ExcludeUndefined<T[K]>> extends true // Do not deep process No-Deep values
     ? Exclude<T[K], X>
     : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-      DeepOmitTypes<Exclude<T[K], undefined>, X>;
+      DeepOmitTypes<ExcludeUndefined<T[K]>, X>;
 };
 
 /**
@@ -68,10 +68,10 @@ export type DeeperOmitTypes<T, X> = {
         : null extends T[K] // was readonly - preserve that
           ? readonly DeeperOmitTypes<U, X>[] | null
           : readonly DeeperOmitTypes<U, X>[]
-      : IfNoDeepValue<Exclude<T[K], undefined>> extends true
+      : IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
         ? Exclude<T[K], X>
         : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperOmitTypes<Exclude<T[K], undefined>, X>;
+          DeeperOmitTypes<ExcludeUndefined<T[K]>, X>;
 };
 
 export type DeeperOmitTypesTuple<T, X> = T extends readonly [

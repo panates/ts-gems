@@ -13,9 +13,10 @@ extends `@panates/rman-preset`) and installed with pnpm.
   sources were hand-written `.d.ts` files, where every top-level declaration is exported, so
   removing the `export` would break anyone who imports them.
 - The specs assert types. Mocha runs them through swc, which does not type-check, so the real test
-  is `pnpm run typecheck`, which CI also runs. `test/tsconfig-nostrict.json` (strictNullChecks off)
-  fails on `test/readonly.spec.ts:342`; this was already the case before the move, and it is not
-  part of `typecheck`.
+  is `pnpm run typecheck`, which CI also runs. It compiles the specs twice: with
+  `test/tsconfig.json` and with `test/tsconfig-nostrict.json` (strictNullChecks off).
+- With strictNullChecks off `null` extends `undefined`, so `Exclude<T, undefined>` also removes
+  `null`. Use `ExcludeUndefined` (`src/helpers.ts`) to drop `undefined` from a property type.
 - Versions are not bumped by hand: the release on `main` bumps them from the Conventional Commits.
 
 ## Handoff notes

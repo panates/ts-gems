@@ -49,7 +49,7 @@ same way the source does, one page per module.
 | [Combine](api/combine.md)              | `Combine`                                                                                                       |
 | [Logical](api/logical.md)              | `And`, `Or`                                                                                                     |
 | [Opaque](api/opaque.md)                | `Opaque`                                                                                                        |
-| [Helpers](api/helpers.md)              | `IfNoDeepValue`, `ValuesOf`                                                                                     |
+| [Helpers](api/helpers.md)              | `ExcludeUndefined`, `IfNoDeepValue`, `ValuesOf`                                                                 |
 
 ## The `Deep*` / `Deeper*` convention
 

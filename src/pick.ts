@@ -1,3 +1,4 @@
+import type { ExcludeUndefined } from './helpers.js';
 import type { Or } from './logical.js';
 import type { OmitFunctions } from './omit.js';
 import type {
@@ -23,7 +24,7 @@ export type PickFunctions<T> = {
   [
     K in keyof T as Or<
       // Omit never keys
-      IfNever<Exclude<T[K], undefined>>,
+      IfNever<ExcludeUndefined<T[K]>>,
       // Omit non functions
       IfFunction<NonNullable<T[K]>, false, true>
     > extends true
@@ -38,7 +39,8 @@ export type PickFunctions<T> = {
 export type PickTypes<T, X> = {
   [
     K in keyof T as Or<
-      // Omit never keys
+      // Omit never keys. Exclude, not ExcludeUndefined: with strictNullChecks off a `null`
+      // property extends any X, and dropping it here keeps it out of the result
       IfNever<Exclude<T[K], undefined>>,
       // Omit types which not exists in X
       T[K] extends X ? false : X extends T[K] ? false : true
@@ -54,7 +56,7 @@ export type PickTypes<T, X> = {
 export type StrictPickTypes<T, X> = {
   [
     K in keyof T as Or<
-      // Omit never keys
+      // Omit never keys (Exclude on purpose, see PickTypes)
       IfNever<Exclude<T[K], undefined>>,
       // Omit unknown
       IfUnknown<T[K]>,

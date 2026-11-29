@@ -1,20 +1,20 @@
-import type { IfNoDeepValue } from './helpers.js';
+import type { ExcludeUndefined, IfNoDeepValue } from './helpers.js';
 import type { IfNever, IfTuple } from './type-check.js';
 
 /**
  * Make all properties in T nullish
  */
 export type NullishObject<T = null> = {
-  [K in keyof T as IfNever<Exclude<T[K], undefined>, never, K>]?: T[K] | null;
+  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]?: T[K] | null;
 };
 
 /**
  * Make all properties in T nullish deeply
  */
 export type DeepNullish<T> = {
-  [K in keyof T as IfNever<Exclude<T[K], undefined>, never, K>]?: IfNoDeepValue<
+  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]?: IfNoDeepValue<
     // Do not deep process No-Deep values
-    Exclude<T[K], undefined>
+    ExcludeUndefined<T[K]>
   > extends true
     ? T[K] | null
     : // Deep process objects
@@ -25,7 +25,7 @@ export type DeepNullish<T> = {
  * Make all properties in T nullish deeply including arrays
  */
 export type DeeperNullish<T> = {
-  [K in keyof T as IfNever<Exclude<T[K], undefined>, never, K>]?: IfTuple<
+  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]?: IfTuple<
     NonNullable<T[K]>
   > extends true // Deep process tuples positionally
     ? DeeperNullishTuple<NonNullable<T[K]>> | null
