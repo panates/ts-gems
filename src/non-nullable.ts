@@ -1,4 +1,4 @@
-import type { IfNoDeepValue } from './helpers.js';
+import type { ExcludeUndefined, IfNoDeepValue } from './helpers.js';
 import type { IfNever, IfNull, IfTuple } from './type-check.js';
 
 /**
@@ -7,9 +7,9 @@ import type { IfNever, IfNull, IfTuple } from './type-check.js';
 export type UnNullish<T> = {
   [
     K in keyof T as IfNever<
-      Exclude<T[K], undefined>,
+      ExcludeUndefined<T[K]>,
       never,
-      IfNull<Exclude<T[K], undefined>, never, K>
+      IfNull<ExcludeUndefined<T[K]>, never, K>
     >
   ]: NonNullable<T[K]>;
 };
@@ -20,13 +20,13 @@ export type UnNullish<T> = {
 export type DeepUnNullish<T> = {
   [
     K in keyof T as IfNever<
-      Exclude<T[K], undefined>,
+      ExcludeUndefined<T[K]>,
       never,
-      IfNull<Exclude<T[K], undefined>, never, K>
+      IfNull<ExcludeUndefined<T[K]>, never, K>
     >
   ]: IfNoDeepValue<
     // Do not deep process No-Deep values
-    Exclude<T[K], undefined>
+    ExcludeUndefined<T[K]>
   > extends true
     ? NonNullable<T[K]>
     : // Deep process objects
@@ -39,21 +39,23 @@ export type DeepUnNullish<T> = {
 export type DeeperUnNullish<T> = {
   [
     K in keyof T as IfNever<
-      Exclude<T[K], undefined>,
+      ExcludeUndefined<T[K]>,
       never,
-      IfNull<Exclude<T[K], undefined>, never, K>
+      IfNull<ExcludeUndefined<T[K]>, never, K>
     >
-  ]: IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
-    ? DeeperUnNullishTuple<NonNullable<T[K]>>
-    : NonNullable<NonNullable<T[K]>> extends readonly (infer U)[]
-      ? NonNullable<T[K]> extends any[]
-        ? DeeperUnNullish<U>[] // was mutable - UnNullish doesn't touch mutability
-        : readonly DeeperUnNullish<U>[] // was readonly - preserve that
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<NonNullable<T[K]>> extends true
-        ? NonNullable<T[K]>
-        : // Deep process objects
-          DeeperUnNullish<NonNullable<T[K]>>;
+  ]: IfNever<NonNullable<T[K]>> extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperUnNullishTuple<NonNullable<T[K]>>
+      : NonNullable<NonNullable<T[K]>> extends readonly (infer U)[]
+        ? NonNullable<T[K]> extends any[]
+          ? DeeperUnNullish<U>[] // was mutable - UnNullish doesn't touch mutability
+          : readonly DeeperUnNullish<U>[] // was readonly - preserve that
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<NonNullable<T[K]>> extends true
+          ? NonNullable<T[K]>
+          : // Deep process objects
+            DeeperUnNullish<NonNullable<T[K]>>;
 };
 
 export type DeeperUnNullishTuple<T> = T extends readonly [

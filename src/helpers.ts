@@ -1,5 +1,14 @@
-import type { IfAny, IfClass, IfTuple } from './type-check.js';
+import type { IfAny, IfClass, IfEquals, IfTuple } from './type-check.js';
 import type { Builtin } from './types.js';
+
+/**
+ * Removes `undefined` from T, like `Exclude<T, undefined>`, but keeps `null`.
+ * With strictNullChecks off, `null` extends `undefined`, so `Exclude<T, undefined>`
+ * removes `null` as well.
+ */
+export type ExcludeUndefined<T> = T extends undefined
+  ? IfEquals<T, null, T, never>
+  : T;
 
 /**
  * Returns true if T is excluded from deep operations

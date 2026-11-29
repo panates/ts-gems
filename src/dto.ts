@@ -29,13 +29,15 @@ export type DTO<T, X = never> = {
     K in keyof T as K extends symbol
       ? never
       : IfNever<Exclude<NonNullable<T[K]>, Function | symbol>, never, K>
-  ]: IfTuple<NonNullable<T[K]>> extends true
-    ? DTOTuple<NonNullable<T[K]>, X>
-    : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
-      ? NonNullable<T[K]> extends any[]
-        ? DTO<U>[] // was a mutable array - stays mutable
-        : readonly DTO<U>[] // was a readonly array - DTO doesn't touch mutability
-      : DTOValue<T[K], X>;
+  ]: IfNever<NonNullable<T[K]>> extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true
+      ? DTOTuple<NonNullable<T[K]>, X>
+      : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
+        ? NonNullable<T[K]> extends any[]
+          ? DTO<U>[] // was a mutable array - stays mutable
+          : readonly DTO<U>[] // was a readonly array - DTO doesn't touch mutability
+        : DTOValue<T[K], X>;
 };
 
 export type DTOValue<V, X> =

@@ -21,7 +21,7 @@
     "test": "mocha",
     "citest": "c8 mocha",
     "precitest": "rman clean",
-    "typecheck": "tsc -p test/tsconfig.json",
+    "typecheck": "tsc -p test/tsconfig.json && tsc -p test/tsconfig-nostrict.json",
     "lint": "rman lint",
     "check": "rman check",
     "format": "rman format"
