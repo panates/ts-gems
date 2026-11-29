@@ -24,24 +24,26 @@ export type DeepRequired<T> = {
  * Make all properties in T required deeply including arrays
  */
 export type DeeperRequired<T> = {
-  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]-?: IfTuple<
+  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]-?: IfNever<
     NonNullable<T[K]>
-  > extends true // Deep process tuples positionally
-    ? DeeperRequiredTuple<NonNullable<T[K]>>
-    : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
-      ? NonNullable<T[K]> extends any[]
-        ? // was mutable - DeeperRequired doesn't touch mutability
-          null extends T[K]
-          ? DeeperRequired<U>[] | null
-          : DeeperRequired<U>[]
-        : null extends T[K] // was readonly - preserve that
-          ? readonly DeeperRequired<U>[] | null
-          : readonly DeeperRequired<U>[]
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
-        ? ExcludeUndefined<T[K]>
-        : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperRequired<ExcludeUndefined<T[K]>>;
+  > extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperRequiredTuple<NonNullable<T[K]>>
+      : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
+        ? NonNullable<T[K]> extends any[]
+          ? // was mutable - DeeperRequired doesn't touch mutability
+            null extends T[K]
+            ? DeeperRequired<U>[] | null
+            : DeeperRequired<U>[]
+          : null extends T[K] // was readonly - preserve that
+            ? readonly DeeperRequired<U>[] | null
+            : readonly DeeperRequired<U>[]
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
+          ? ExcludeUndefined<T[K]>
+          : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
+            DeeperRequired<ExcludeUndefined<T[K]>>;
 };
 
 export type DeeperRequiredTuple<T> = T extends readonly [
@@ -145,22 +147,24 @@ export type DeeperPickRequired<T> = {
     > extends true
       ? never
       : K
-  ]: IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
-    ? DeeperPickRequiredTuple<NonNullable<T[K]>>
-    : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
-      ? NonNullable<T[K]> extends any[]
-        ? // was mutable - DeeperPickRequired doesn't touch mutability
-          null extends T[K]
-          ? DeeperPickRequired<U>[] | null
-          : DeeperPickRequired<U>[]
-        : null extends T[K] // was readonly - preserve that
-          ? readonly DeeperPickRequired<U>[] | null
-          : readonly DeeperPickRequired<U>[]
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
-        ? T[K]
-        : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperPickRequired<ExcludeUndefined<T[K]>>;
+  ]: IfNever<NonNullable<T[K]>> extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperPickRequiredTuple<NonNullable<T[K]>>
+      : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
+        ? NonNullable<T[K]> extends any[]
+          ? // was mutable - DeeperPickRequired doesn't touch mutability
+            null extends T[K]
+            ? DeeperPickRequired<U>[] | null
+            : DeeperPickRequired<U>[]
+          : null extends T[K] // was readonly - preserve that
+            ? readonly DeeperPickRequired<U>[] | null
+            : readonly DeeperPickRequired<U>[]
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
+          ? T[K]
+          : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
+            DeeperPickRequired<ExcludeUndefined<T[K]>>;
 };
 
 export type DeeperPickRequiredTuple<T> = T extends readonly [
@@ -188,22 +192,24 @@ export type DeeperOmitRequired<T> = {
     > extends true
       ? never
       : K
-  ]: IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
-    ? DeeperOmitRequiredTuple<NonNullable<T[K]>>
-    : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
-      ? NonNullable<T[K]> extends any[]
-        ? // was mutable - DeeperOmitRequired doesn't touch mutability
-          null extends T[K]
-          ? DeeperOmitRequired<U>[] | null
-          : DeeperOmitRequired<U>[]
-        : null extends T[K] // was readonly - preserve that
-          ? readonly DeeperOmitRequired<U>[] | null
-          : readonly DeeperOmitRequired<U>[]
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
-        ? T[K]
-        : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperOmitRequired<ExcludeUndefined<T[K]>>;
+  ]: IfNever<NonNullable<T[K]>> extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperOmitRequiredTuple<NonNullable<T[K]>>
+      : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
+        ? NonNullable<T[K]> extends any[]
+          ? // was mutable - DeeperOmitRequired doesn't touch mutability
+            null extends T[K]
+            ? DeeperOmitRequired<U>[] | null
+            : DeeperOmitRequired<U>[]
+          : null extends T[K] // was readonly - preserve that
+            ? readonly DeeperOmitRequired<U>[] | null
+            : readonly DeeperOmitRequired<U>[]
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
+          ? T[K]
+          : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
+            DeeperOmitRequired<ExcludeUndefined<T[K]>>;
 };
 
 export type DeeperOmitRequiredTuple<T> = T extends readonly [

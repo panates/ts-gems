@@ -40,18 +40,20 @@ export type DeepMutable<T> = {
 export type DeeperMutable<T> = {
   -readonly [
     K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>
-  ]: IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
-    ? DeeperMutableTuple<NonNullable<T[K]>>
-    : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
-      ? // Always mutable - that is DeeperMutable's whole purpose
-        null extends T[K]
-        ? DeeperMutable<U>[] | null
-        : DeeperMutable<U>[]
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
-        ? T[K]
-        : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperMutable<ExcludeUndefined<T[K]>>;
+  ]: IfNever<NonNullable<T[K]>> extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperMutableTuple<NonNullable<T[K]>>
+      : NonNullable<T[K]> extends readonly (infer U)[] // Deep process arrays
+        ? // Always mutable - that is DeeperMutable's whole purpose
+          null extends T[K]
+          ? DeeperMutable<U>[] | null
+          : DeeperMutable<U>[]
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
+          ? T[K]
+          : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
+            DeeperMutable<ExcludeUndefined<T[K]>>;
 };
 
 export type DeeperMutableTuple<T> = T extends readonly [

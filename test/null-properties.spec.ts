@@ -1,4 +1,13 @@
 import type {
+  DeeperMutable,
+  DeeperNullish,
+  DeeperOmitNever,
+  DeeperOmitReadonly,
+  DeeperOmitRequired,
+  DeeperPartial,
+  DeeperPickReadonly,
+  DeeperReadonly,
+  DeeperRequired,
   DeepMutable,
   DeepOmitNever,
   DeepOmitReadonly,
@@ -44,5 +53,19 @@ describe('Properties typed null', () => {
     exact<OmitUndefined<I1>, I1>(true);
     exact<PickMutable<I1>, I1>(true);
     exact<PickRequired<I1>, I1>(true);
+  });
+
+  it('keeps a property typed null as it is in Deeper types', () => {
+    // NonNullable<null> is never, and never matched the array branch, which turned
+    // the property into Deeper*<unknown>[] | null - also with strictNullChecks on.
+    exact<DeeperMutable<I1>, I1>(true);
+    exact<DeeperPartial<I1>, { a?: null; b?: number }>(true);
+    exact<DeeperReadonly<I1>, { readonly a: null; readonly b: number }>(true);
+    exact<DeeperRequired<I1>, I1>(true);
+    exact<DeeperOmitNever<I1>, I1>(true);
+    exact<DeeperOmitReadonly<I1>, I1>(true);
+    exact<DeeperNullish<I1>, { a?: null; b?: number | null }>(true);
+    exact<DeeperPickReadonly<{ readonly a: null }>, { readonly a: null }>(true);
+    exact<DeeperOmitRequired<{ a?: null }>, { a?: null }>(true);
   });
 });

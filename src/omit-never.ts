@@ -41,27 +41,29 @@ export type DeepOmitNever<T> = {
  * Omit all "never" and "undefined" properties in T deeply including arrays
  */
 export type DeeperOmitNever<T> = {
-  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]: IfTuple<
+  [K in keyof T as IfNever<ExcludeUndefined<T[K]>, never, K>]: IfNever<
     NonNullable<T[K]>
-  > extends true // Deep process tuples positionally
-    ? DeeperOmitNeverTuple<NonNullable<T[K]>>
-    : NonNullable<
-          // Deep process arrays
-          T[K]
-        > extends readonly (infer U)[]
-      ? NonNullable<T[K]> extends any[]
-        ? // was mutable - DeeperOmitNever doesn't touch mutability
-          null extends T[K]
-          ? DeeperOmitNever<U>[] | null
-          : DeeperOmitNever<U>[]
-        : null extends T[K] // was readonly - preserve that
-          ? readonly DeeperOmitNever<U>[] | null
-          : readonly DeeperOmitNever<U>[]
-      : // Do not deep process No-Deep values
-        IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
-        ? T[K]
-        : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
-          DeeperOmitNever<ExcludeUndefined<T[K]>>;
+  > extends true // A property typed only null
+    ? T[K]
+    : IfTuple<NonNullable<T[K]>> extends true // Deep process tuples positionally
+      ? DeeperOmitNeverTuple<NonNullable<T[K]>>
+      : NonNullable<
+            // Deep process arrays
+            T[K]
+          > extends readonly (infer U)[]
+        ? NonNullable<T[K]> extends any[]
+          ? // was mutable - DeeperOmitNever doesn't touch mutability
+            null extends T[K]
+            ? DeeperOmitNever<U>[] | null
+            : DeeperOmitNever<U>[]
+          : null extends T[K] // was readonly - preserve that
+            ? readonly DeeperOmitNever<U>[] | null
+            : readonly DeeperOmitNever<U>[]
+        : // Do not deep process No-Deep values
+          IfNoDeepValue<ExcludeUndefined<T[K]>> extends true
+          ? T[K]
+          : // Deep process objects (Exclude, not NonNullable - preserves a `| null` member)
+            DeeperOmitNever<ExcludeUndefined<T[K]>>;
 };
 
 export type DeeperOmitNeverTuple<T> = T extends readonly [
