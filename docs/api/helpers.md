@@ -2,6 +2,26 @@
 
 Source: [`src/helpers.ts`](../../src/helpers.ts)
 
+## `ExcludeUndefined<T>`
+
+```ts
+type ExcludeUndefined<T> = /* T without undefined */;
+```
+
+Removes `undefined` from `T`, like `Exclude<T, undefined>`, and keeps `null`
+whether or not `strictNullChecks` is on. With `strictNullChecks` off, `null`
+extends `undefined`, so `Exclude<T, undefined>` removes `null` too. The
+property filters of this library use it, so a property typed `null` is kept
+in both modes.
+
+```ts
+import type { ExcludeUndefined } from 'ts-gems';
+
+type A = ExcludeUndefined<string | undefined>; // string
+type B = ExcludeUndefined<null>; // null, also with strictNullChecks off
+type C = ExcludeUndefined<undefined>; // never
+```
+
 ## `IfNoDeepValue<T>`
 
 ```ts
