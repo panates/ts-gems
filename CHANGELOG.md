@@ -1,5 +1,14 @@
 # Changelog
-<!-- rman:documented-up-to 4b887cf02aa5f005b5b4ac165838f79732969c38 -->
+<!-- rman:documented-up-to 2dc050faf50418f60694c055a482a0d448884286 -->
+
+## v4.0.6 (2026-11-29)
+
+### 🐛 Bug Fixes
+
+- Keep properties typed null when strictNullChecks is off (a68ec43)
+- Keep a property typed null as it is in Deeper types (a8a115e)
+
+---
 
 ## v4.0.5 (2026-11-28)
 
